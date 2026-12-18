@@ -1,0 +1,445 @@
+group_id,sector,gics_industry,gics_industry_group,performance_tier,target,peer_1,peer_2,peer_3
+1,Energy,Energy Equipment & Services,Energy,High Performer,TRGP,WMB,OKE,KMI
+1,Energy,Energy Equipment & Services,Energy,High Performer,SLB,HAL,BKR,WFRD
+1,Energy,Energy Equipment & Services,Energy,Middle Performer,BKR,SLB,HAL,FTI
+1,Energy,Energy Equipment & Services,Energy,Middle Performer,HAL,SLB,BKR,LBRT
+1,Energy,Energy Equipment & Services,Energy,Low Performer,RIG,VAL,NE,DO
+1,Energy,Energy Equipment & Services,Energy,Low Performer,NOV,FTI,CHX,WHD
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,High Performer,TPL,VLO,BSM,DMLP
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,High Performer,XOM,CVX,SHEL,TTE
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,Middle Performer,CVX,XOM,COP,BP
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,Middle Performer,COP,EOG,FANG,DVN
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,Low Performer,APA,OVV,MRO,CTRA
+2,Energy,"Oil, Gas & Consumable Fuels",Energy,Low Performer,OXY,DVN,EOG,HES
+3,Materials,Chemicals,Materials,High Performer,LIN,APD,AIQUY,SHW
+3,Materials,Chemicals,Materials,High Performer,ECL,SHW,PPG,IFF
+3,Materials,Chemicals,Materials,Middle Performer,APD,LIN,AIQUY,EMN
+3,Materials,Chemicals,Materials,Middle Performer,PPG,SHW,RPM,AXTA
+3,Materials,Chemicals,Materials,Low Performer,CE,EMN,WLK,HUN
+3,Materials,Chemicals,Materials,Low Performer,DOW,LYB,WLK,OLN
+4,Materials,Construction Materials,Materials,High Performer,VMC,MLM,CRH,EXP
+4,Materials,Construction Materials,Materials,High Performer,MLM,VMC,CRH,SUM
+4,Materials,Construction Materials,Materials,Middle Performer,CRH,VMC,MLM,CX
+4,Materials,Construction Materials,Materials,Middle Performer,EXP,SUM,MLM,VMC
+4,Materials,Construction Materials,Materials,Low Performer,SUM,EXP,USLM,MLM
+4,Materials,Construction Materials,Materials,Low Performer,JHX,BLDR,EXP,OC
+5,Materials,Containers & Packaging,Materials,High Performer,PKG,IP,WRK,GPK
+5,Materials,Containers & Packaging,Materials,High Performer,BALL,CCK,ARD,BERY
+5,Materials,Containers & Packaging,Materials,Middle Performer,AVY,SEE,BERY,SON
+5,Materials,Containers & Packaging,Materials,Middle Performer,CCK,BALL,BERY,SLGN
+5,Materials,Containers & Packaging,Materials,Low Performer,AMCR,BERY,SEE,SON
+5,Materials,Containers & Packaging,Materials,Low Performer,SEE,BERY,AMCR,AVY
+6,Materials,Metals & Mining,Materials,High Performer,NEM,GOLD,AEM,FNV
+6,Materials,Metals & Mining,Materials,High Performer,FCX,SCCO,TECK,RIO
+6,Materials,Metals & Mining,Materials,Middle Performer,NUE,STLD,RS,CMC
+6,Materials,Metals & Mining,Materials,Middle Performer,STLD,NUE,CMC,CLF
+6,Materials,Metals & Mining,Materials,Low Performer,CLF,X,NUE,STLD
+6,Materials,Metals & Mining,Materials,Low Performer,AA,CENX,KALU,NHYDY
+7,Materials,Paper & Forest Products,Materials,High Performer,LPX,BCC,WY,UFPI
+7,Materials,Paper & Forest Products,Materials,High Performer,BCC,LPX,UFPI,BLDR
+7,Materials,Paper & Forest Products,Materials,Middle Performer,UFPI,TREX,LPX,BCC
+7,Materials,Paper & Forest Products,Materials,Middle Performer,WY,PCH,RYN,LPX
+7,Materials,Paper & Forest Products,Materials,Low Performer,MERC,CLW,GLT,MATV
+7,Materials,Paper & Forest Products,Materials,Low Performer,RFP,MERC,CLW,PKG
+8,Industrials,Aerospace & Defense,Capital Goods,High Performer,GE,RTX,SAF.PA,RR.L
+8,Industrials,Aerospace & Defense,Capital Goods,High Performer,HWM,TDG,HEI,CW
+8,Industrials,Aerospace & Defense,Capital Goods,Middle Performer,RTX,LMT,NOC,GD
+8,Industrials,Aerospace & Defense,Capital Goods,Middle Performer,LMT,NOC,GD,RTX
+8,Industrials,Aerospace & Defense,Capital Goods,Low Performer,BA,EADSY,GD,TXT
+8,Industrials,Aerospace & Defense,Capital Goods,Low Performer,TXT,GD,HII,LHX
+9,Industrials,Building Products,Capital Goods,High Performer,TT,CARR,JCI,LII
+9,Industrials,Building Products,Capital Goods,High Performer,CARR,TT,JCI,LII
+9,Industrials,Building Products,Capital Goods,Middle Performer,MAS,FBIN,OC,AWI
+9,Industrials,Building Products,Capital Goods,Middle Performer,BLDR,BECN,GMS,SITE
+9,Industrials,Building Products,Capital Goods,Low Performer,JELD,DOOR,PGTI,MAS
+9,Industrials,Building Products,Capital Goods,Low Performer,FBHS,FBIN,MAS,AWI
+10,Industrials,Construction & Engineering,Capital Goods,High Performer,PWR,EME,MTZ,MYRG
+10,Industrials,Construction & Engineering,Capital Goods,High Performer,EME,PWR,FIX,APG
+10,Industrials,Construction & Engineering,Capital Goods,Middle Performer,FIX,EME,APG,WSO
+10,Industrials,Construction & Engineering,Capital Goods,Middle Performer,ACM,J,TTEK,KBR
+10,Industrials,Construction & Engineering,Capital Goods,Low Performer,FLR,KBR,J,GVA
+10,Industrials,Construction & Engineering,Capital Goods,Low Performer,MTZ,PWR,DY,PRIM
+11,Industrials,Electrical Equipment,Capital Goods,High Performer,ETN,HUBB,ABB,SCHNEIDER
+11,Industrials,Electrical Equipment,Capital Goods,High Performer,VRT,ETN,NVT,MOD
+11,Industrials,Electrical Equipment,Capital Goods,Middle Performer,EMR,ROK,HON,AME
+11,Industrials,Electrical Equipment,Capital Goods,Middle Performer,ROK,EMR,AME,CGNX
+11,Industrials,Electrical Equipment,Capital Goods,Low Performer,GNRC,CMI,ENPH,SEDG
+11,Industrials,Electrical Equipment,Capital Goods,Low Performer,PLUG,BE,FCEL,BLDP
+12,Industrials,Industrial Conglomerates,Capital Goods,High Performer,GE,HON,MMM,SIEGY
+12,Industrials,Industrial Conglomerates,Capital Goods,High Performer,HON,EMR,GE,MMM
+12,Industrials,Industrial Conglomerates,Capital Goods,Middle Performer,MMM,HON,ITW,DHR
+12,Industrials,Industrial Conglomerates,Capital Goods,Middle Performer,DHR,TMO,A,ROP
+12,Industrials,Industrial Conglomerates,Capital Goods,Low Performer,IEP,BRK.B,L,BAM
+12,Industrials,Industrial Conglomerates,Capital Goods,Low Performer,CNH,DE,AGCO,CAT
+13,Industrials,Machinery,Capital Goods,High Performer,CAT,DE,CMI,PCAR
+13,Industrials,Machinery,Capital Goods,High Performer,PH,ETN,ITW,IR
+13,Industrials,Machinery,Capital Goods,Middle Performer,DE,CAT,CNH,AGCO
+13,Industrials,Machinery,Capital Goods,Middle Performer,ITW,PH,DOV,SWK
+13,Industrials,Machinery,Capital Goods,Low Performer,AGCO,DE,CNH,TTC
+13,Industrials,Machinery,Capital Goods,Low Performer,OSK,TEX,ALG,PCAR
+14,Industrials,Trading Companies & Distributors,Capital Goods,High Performer,URI,AHT.L,HRI,HEES
+14,Industrials,Trading Companies & Distributors,Capital Goods,High Performer,GWW,FAST,MSM,WSO
+14,Industrials,Trading Companies & Distributors,Capital Goods,Middle Performer,FAST,GWW,MSM,POOL
+14,Industrials,Trading Companies & Distributors,Capital Goods,Middle Performer,FERG,WSO,CNM,BLDR
+14,Industrials,Trading Companies & Distributors,Capital Goods,Low Performer,WCC,GWW,ARW,AVT
+14,Industrials,Trading Companies & Distributors,Capital Goods,Low Performer,MSC,MSM,FAST,GWW
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,High Performer,WM,RSG,WCN,CLH
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,High Performer,RSG,WM,WCN,GFL
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,Middle Performer,CTAS,UNF,VSTS,ROL
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,Middle Performer,ROL,RTO,CTAS,ABM
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,Low Performer,BCO,LOOMIS,PROG,ABM
+15,Industrials,Commercial Services & Supplies,Commercial & Professional Services,Low Performer,ABM,CTAS,ROL,BV
+16,Industrials,Professional Services,Commercial & Professional Services,High Performer,VRSK,EFX,TRU,FICO
+16,Industrials,Professional Services,Commercial & Professional Services,High Performer,ADP,PAYX,WDAY,PAYC
+16,Industrials,Professional Services,Commercial & Professional Services,Middle Performer,BAH,LDOS,SAIC,CACI
+16,Industrials,Professional Services,Commercial & Professional Services,Middle Performer,J,ACM,TTEK,KBR
+16,Industrials,Professional Services,Commercial & Professional Services,Low Performer,RHI,MAN,KELYA,KFRC
+16,Industrials,Professional Services,Commercial & Professional Services,Low Performer,MAN,RHI,KELYA,ASGN
+17,Industrials,Air Freight & Logistics,Transportation,High Performer,EXPD,CHRW,KUEHNE,DSV
+17,Industrials,Air Freight & Logistics,Transportation,High Performer,CHRW,EXPD,RXO,LSTR
+17,Industrials,Air Freight & Logistics,Transportation,Middle Performer,FDX,UPS,DHLGY,XPO
+17,Industrials,Air Freight & Logistics,Transportation,Middle Performer,FWRD,XPO,SAIA,ODFL
+17,Industrials,Air Freight & Logistics,Transportation,Low Performer,UPS,FDX,DHLGY,EXPD
+17,Industrials,Air Freight & Logistics,Transportation,Low Performer,XPO,ODFL,SAIA,ARCB
+18,Industrials,Passenger Airlines,Transportation,High Performer,UAL,DAL,AAL,LUV
+18,Industrials,Passenger Airlines,Transportation,High Performer,DAL,UAL,AAL,ALK
+18,Industrials,Passenger Airlines,Transportation,Middle Performer,ALK,JBLU,LUV,HA
+18,Industrials,Passenger Airlines,Transportation,Middle Performer,LUV,ALK,JBLU,DAL
+18,Industrials,Passenger Airlines,Transportation,Low Performer,AAL,UAL,DAL,LUV
+18,Industrials,Passenger Airlines,Transportation,Low Performer,JBLU,ALK,LUV,SAVE
+19,Industrials,Marine Transportation,Transportation,High Performer,MATX,KEX,ZIM,DAC
+19,Industrials,Marine Transportation,Transportation,High Performer,KEX,MATX,TNP,SBLK
+19,Industrials,Marine Transportation,Transportation,Middle Performer,ZIM,MAERSK,HLAG,MATX
+19,Industrials,Marine Transportation,Transportation,Middle Performer,SBLK,GNK,GOGL,NMM
+19,Industrials,Marine Transportation,Transportation,Low Performer,GNK,SBLK,GOGL,EGLE
+19,Industrials,Marine Transportation,Transportation,Low Performer,DAC,GSL,CMRE,ZIM
+20,Industrials,Ground Transportation,Transportation,High Performer,UNP,CSX,NSC,CNI
+20,Industrials,Ground Transportation,Transportation,High Performer,ODFL,SAIA,XPO,ARCB
+20,Industrials,Ground Transportation,Transportation,Middle Performer,CSX,NSC,UNP,CP
+20,Industrials,Ground Transportation,Transportation,Middle Performer,NSC,CSX,UNP,CNI
+20,Industrials,Ground Transportation,Transportation,Low Performer,JBHT,KNX,SNDR,WERN
+20,Industrials,Ground Transportation,Transportation,Low Performer,KNX,JBHT,SNDR,WERN
+21,Industrials,Transportation Infrastructure,Transportation,High Performer,UBER,LYFT,DASH,GRAB
+21,Industrials,Transportation Infrastructure,Transportation,High Performer,ASR,PAC,OMAB,CAAP
+21,Industrials,Transportation Infrastructure,Transportation,Middle Performer,PAC,ASR,OMAB,CAAP
+21,Industrials,Transportation Infrastructure,Transportation,Middle Performer,OMAB,ASR,PAC,CAAP
+21,Industrials,Transportation Infrastructure,Transportation,Low Performer,VLRS,CPA,ALGT,ULCC
+21,Industrials,Transportation Infrastructure,Transportation,Low Performer,CPA,VLRS,GOL,AZUL
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,High Performer,APTV,BWA,LEA,MGA
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,High Performer,BWA,APTV,GNTX,VC
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,Middle Performer,GNTX,BWA,MGA,ALV
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,Middle Performer,LEA,ALV,ADNT,MGA
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,Low Performer,ALV,LEA,BWA,APTV
+22,Consumer Discretionary,Automobile Components,Automobiles & Components,Low Performer,DAN,AXL,BWA,MGA
+23,Consumer Discretionary,Automobiles,Automobiles & Components,High Performer,TSLA,RIVN,LCID,BYDDF
+23,Consumer Discretionary,Automobiles,Automobiles & Components,High Performer,GM,F,STLA,TM
+23,Consumer Discretionary,Automobiles,Automobiles & Components,Middle Performer,F,GM,STLA,HMC
+23,Consumer Discretionary,Automobiles,Automobiles & Components,Middle Performer,RACE,POAHY,MBGYY,AML.L
+23,Consumer Discretionary,Automobiles,Automobiles & Components,Low Performer,RIVN,LCID,TSLA,NIO
+23,Consumer Discretionary,Automobiles,Automobiles & Components,Low Performer,LCID,RIVN,TSLA,XPEV
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,High Performer,DHI,LEN,PHM,NVR
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,High Performer,LEN,DHI,PHM,TOL
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,Middle Performer,PHM,DHI,LEN,TOL
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,Middle Performer,NVR,TOL,PHM,DHI
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,Low Performer,WHR,ELUXY,MHK,TPX
+24,Consumer Discretionary,Household Durables,Consumer Durables & Apparel,Low Performer,LEG,TPX,SNBR,MHK
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,High Performer,HAS,MAT,JAKK,FNKO
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,High Performer,MAT,HAS,JAKK,SPIN
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,Middle Performer,PII,BC,HOG,DOOO
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,Middle Performer,BC,PII,MBUU,MCFT
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,Low Performer,PTON,NLS,LULU,PLNT
+25,Consumer Discretionary,Leisure Products,Consumer Durables & Apparel,Low Performer,YETI,COLM,DECK,GPRO
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,High Performer,DECK,ONON,CROX,SKX
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,High Performer,TPR,CPRI,RL,PVH
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,Middle Performer,RL,PVH,TPR,LEVI
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,Middle Performer,LULU,NKE,UAA,GPS
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,Low Performer,NKE,ADDYY,LULU,SKX
+26,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",Consumer Durables & Apparel,Low Performer,VFC,PVH,COLM,HBI
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,High Performer,RCL,CCL,NCLH,VIK
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,High Performer,BKNG,EXPE,ABNB,TRIP
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,Middle Performer,MAR,HLT,H,IHG
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,Middle Performer,MCD,YUM,QSR,WEN
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,Low Performer,SBUX,BROS,DNUT,CMG
+27,Consumer Discretionary,"Hotels, Restaurants & Leisure",Consumer Services,Low Performer,MGM,LVS,WYNN,CZR
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,High Performer,SCI,CSV,MATW,HI
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,High Performer,LOPE,ATGE,STRA,LAUR
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,Middle Performer,HRB,INTU,RHI,SPGI
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,Middle Performer,STRD,LOPE,ATGE,CHGG
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,Low Performer,CHGG,COUR,DUOL,UDMY
+28,Consumer Discretionary,Diversified Consumer Services,Consumer Services,Low Performer,BFAM,KLC,LOPE,ATGE
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,High Performer,POOL,SITE,WSO,LESL
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,High Performer,LKQ,GPC,AAP,ORLY
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,Middle Performer,GPC,LKQ,ORLY,AZO
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,Middle Performer,SITE,POOL,BECN,BLDR
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,Low Performer,WCC,GWW,FERG,CNM
+29,Consumer Discretionary,Distributors,Consumer Discretionary Distribution & Retail,Low Performer,DORM,LKQ,SMP,GPC
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,High Performer,AMZN,WMT,BABA,MELI
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,High Performer,MELI,AMZN,SE,CPNG
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,Middle Performer,EBAY,ETSY,POSH,CHWY
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,Middle Performer,DDS,M,JWN,KSS
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,Low Performer,M,KSS,JWN,DDS
+30,Consumer Discretionary,Broadline Retail,Consumer Discretionary Distribution & Retail,Low Performer,KSS,M,JWN,TGT
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,High Performer,ORLY,AZO,AAP,GPC
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,High Performer,AZO,ORLY,AAP,MNRO
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,Middle Performer,HD,LOW,FND,TSCO
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,Middle Performer,LOW,HD,FND,WSM
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,Low Performer,BBY,GME,CONN,AMZN
+31,Consumer Discretionary,Specialty Retail,Consumer Discretionary Distribution & Retail,Low Performer,FIVE,DLTR,DG,OLLI
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,High Performer,WMT,COST,TGT,KR
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,High Performer,COST,WMT,BJ,TGT
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,Middle Performer,KR,ACI,SFM,WMT
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,Middle Performer,TGT,WMT,COST,DG
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,Low Performer,DG,DLTR,FIVE,OLLI
+32,Consumer Staples,Consumer Staples Distribution & Retail,Consumer Staples Distribution & Retail,Low Performer,DLTR,DG,FIVE,BIG
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",High Performer,KO,PEP,KDP,MNST
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",High Performer,MNST,CELH,KO,PEP
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",Middle Performer,PEP,KO,KDP,MDLZ
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",Middle Performer,KDP,KO,PEP,MNST
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",Low Performer,STZ,BF.B,TAP,DEO
+33,Consumer Staples,Beverages,"Food, Beverage & Tobacco",Low Performer,SAM,TAP,STZ,BUD
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",High Performer,HSY,MDLZ,TR,RMCF
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",High Performer,MDLZ,HSY,K,GIS
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",Middle Performer,GIS,K,CPB,CAG
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",Middle Performer,TSN,HRL,PPC,SAFM
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",Low Performer,KHC,CAG,CPB,GIS
+34,Consumer Staples,Food Products,"Food, Beverage & Tobacco",Low Performer,CAG,CPB,GIS,KHC
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",High Performer,PM,MO,BTI,IMBBY
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",High Performer,MO,PM,BTI,TPB
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",Middle Performer,BTI,PM,MO,IMBBY
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",Middle Performer,TPB,MO,UVV,VGR
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",Low Performer,UVV,PYX,TPB,MO
+35,Consumer Staples,Tobacco,"Food, Beverage & Tobacco",Low Performer,VGR,MO,TPB,BTI
+36,Consumer Staples,Household Products,Household & Personal Products,High Performer,PG,CL,KMB,CHD
+36,Consumer Staples,Household Products,Household & Personal Products,High Performer,CHD,CLX,CL,PG
+36,Consumer Staples,Household Products,Household & Personal Products,Middle Performer,CL,PG,CHD,KMB
+36,Consumer Staples,Household Products,Household & Personal Products,Middle Performer,CLX,CHD,PG,SPB
+36,Consumer Staples,Household Products,Household & Personal Products,Low Performer,KMB,PG,CL,CHD
+36,Consumer Staples,Household Products,Household & Personal Products,Low Performer,SPB,ENR,CLX,NWL
+37,Consumer Staples,Personal Care Products,Household & Personal Products,High Performer,ELF,COTY,ULTA,EL
+37,Consumer Staples,Personal Care Products,Household & Personal Products,High Performer,KVUE,PG,HLN,CL
+37,Consumer Staples,Personal Care Products,Household & Personal Products,Middle Performer,COTY,EL,ELF,IFF
+37,Consumer Staples,Personal Care Products,Household & Personal Products,Middle Performer,NUS,HLF,USNA,MED
+37,Consumer Staples,Personal Care Products,Household & Personal Products,Low Performer,EL,LRLCY,COTY,ELF
+37,Consumer Staples,Personal Care Products,Household & Personal Products,Low Performer,OLPX,ELF,COTY,EL
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,High Performer,ISRG,SYK,BSX,MDT
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,High Performer,BSX,EW,MDT,ABT
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,Middle Performer,SYK,ZBH,SNN,BSX
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,Middle Performer,MDT,ABT,BSX,EW
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,Low Performer,BAX,BDX,ICU,FMS
+38,Health Care,Health Care Equipment & Supplies,Health Care Equipment & Services,Low Performer,DXCM,PODD,TNDM,ABT
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,High Performer,UNH,ELV,CI,HUM
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,High Performer,MCK,COR,CAH,HSIC
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,Middle Performer,CI,UNH,ELV,CVS
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,Middle Performer,HCA,THC,UHS,CYH
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,Low Performer,CVS,WBA,CI,UNH
+39,Health Care,Health Care Providers & Services,Health Care Equipment & Services,Low Performer,HUM,UNH,ELV,CNC
+40,Health Care,Health Care Technology,Health Care Equipment & Services,High Performer,VEEV,IQV,CERT,MEDP
+40,Health Care,Health Care Technology,Health Care Equipment & Services,High Performer,DXCM,PODD,TNDM,IRTC
+40,Health Care,Health Care Technology,Health Care Equipment & Services,Middle Performer,DOCS,VEEV,PHR,GDRX
+40,Health Care,Health Care Technology,Health Care Equipment & Services,Middle Performer,HQY,WEX,PAYX,PHR
+40,Health Care,Health Care Technology,Health Care Equipment & Services,Low Performer,TDOC,AMWL,HIMS,DOCS
+40,Health Care,Health Care Technology,Health Care Equipment & Services,Low Performer,CERT,SDGR,VEEV,SIMP
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,VRTX,REGN,ALNY,BMRN
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,REGN,VRTX,AMGN,BIIB
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,AMGN,GILD,REGN,BIIB
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,GILD,AMGN,VRTX,INCY
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,MRNA,BNTX,NVAX,ALNY
+41,Health Care,Biotechnology,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,BIIB,REGN,AMGN,ALNY
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,LLY,NVO,MRK,ABBV
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,NVO,LLY,SNY,AZN
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,ABBV,BMY,MRK,JNJ
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,MRK,LLY,BMY,PFE
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,PFE,BMY,GSK,MRK
+42,Health Care,Pharmaceuticals,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,BMY,ABBV,PFE,MRK
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,TMO,DHR,A,AVTR
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",High Performer,DHR,TMO,A,MTD
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,A,WAT,TMO,PKI
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",Middle Performer,IQV,ICLR,MEDP,CRL
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,ILMN,PACB,TXG,QGEN
+43,Health Care,Life Sciences Tools & Services,"Pharmaceuticals, Biotechnology & Life Sciences",Low Performer,BIO,WAT,A,TMO
+44,Financials,Banks,Banks,High Performer,JPM,BAC,WFC,C
+44,Financials,Banks,Banks,High Performer,WFC,BAC,JPM,USB
+44,Financials,Banks,Banks,Middle Performer,BAC,JPM,WFC,C
+44,Financials,Banks,Banks,Middle Performer,C,JPM,BAC,WFC
+44,Financials,Banks,Banks,Low Performer,USB,PNC,TFC,FITB
+44,Financials,Banks,Banks,Low Performer,KEY,RF,HBAN,CFG
+45,Financials,Financial Services,Financial Services,High Performer,V,MA,AXP,PYPL
+45,Financials,Financial Services,Financial Services,High Performer,MA,V,AXP,FI
+45,Financials,Financial Services,Financial Services,Middle Performer,BRK.B,MKL,L,BAM
+45,Financials,Financial Services,Financial Services,Middle Performer,FI,FIS,GPN,JKHY
+45,Financials,Financial Services,Financial Services,Low Performer,PYPL,SQ,AFRM,ADYEN
+45,Financials,Financial Services,Financial Services,Low Performer,SQ,PYPL,TOST,FOUR
+46,Financials,Consumer Finance,Financial Services,High Performer,AXP,COF,DFS,V
+46,Financials,Consumer Finance,Financial Services,High Performer,COF,DFS,SYF,AXP
+46,Financials,Consumer Finance,Financial Services,Middle Performer,SYF,DFS,COF,BFH
+46,Financials,Consumer Finance,Financial Services,Middle Performer,DFS,COF,SYF,AXP
+46,Financials,Consumer Finance,Financial Services,Low Performer,ALLY,COF,SYF,SLM
+46,Financials,Consumer Finance,Financial Services,Low Performer,OMF,ENVA,CACC,SLM
+47,Financials,Capital Markets,Financial Services,High Performer,GS,MS,JPM,EVR
+47,Financials,Capital Markets,Financial Services,High Performer,BLK,BX,TROW,IVZ
+47,Financials,Capital Markets,Financial Services,Middle Performer,MS,GS,RJF,SF
+47,Financials,Capital Markets,Financial Services,Middle Performer,SCHW,IBKR,LPLA,RJF
+47,Financials,Capital Markets,Financial Services,Low Performer,IVZ,BEN,TROW,AMG
+47,Financials,Capital Markets,Financial Services,Low Performer,BEN,IVZ,TROW,JHG
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,High Performer,STWD,BXMT,ABR,LADR
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,High Performer,BXMT,STWD,KREF,GPMT
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,Middle Performer,AGNC,NLY,TWO,DX
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,Middle Performer,NLY,AGNC,RITM,TWO
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,Low Performer,ABR,STWD,BXMT,RWT
+48,Financials,Mortgage Real Estate Investment Trusts (REITs),Financial Services,Low Performer,RITM,NLY,PFSI,COOP
+49,Financials,Insurance,Insurance,High Performer,PGR,ALL,TRV,CB
+49,Financials,Insurance,Insurance,High Performer,CB,TRV,HIG,AIG
+49,Financials,Insurance,Insurance,Middle Performer,TRV,CB,HIG,PGR
+49,Financials,Insurance,Insurance,Middle Performer,ALL,PGR,TRV,HIG
+49,Financials,Insurance,Insurance,Low Performer,AIG,CB,HIG,MET
+49,Financials,Insurance,Insurance,Low Performer,LNC,PRU,MET,PFG
+50,Information Technology,IT Services,Software & Services,High Performer,ACN,IBM,CTSH,INFY
+50,Information Technology,IT Services,Software & Services,High Performer,IBM,ACN,HPE,ORCL
+50,Information Technology,IT Services,Software & Services,Middle Performer,CTSH,INFY,WIT,ACN
+50,Information Technology,IT Services,Software & Services,Middle Performer,IT,FORR,ACN,FCN
+50,Information Technology,IT Services,Software & Services,Low Performer,EPAM,GLOB,GIB,CTSH
+50,Information Technology,IT Services,Software & Services,Low Performer,DXC,KD,CTSH,WIT
+51,Information Technology,Software,Software & Services,High Performer,MSFT,ORCL,CRM,NOW
+51,Information Technology,Software,Software & Services,High Performer,PLTR,SNOW,DDOG,AI
+51,Information Technology,Software,Software & Services,Middle Performer,ORCL,SAP,MSFT,IBM
+51,Information Technology,Software,Software & Services,Middle Performer,CRM,NOW,WDAY,HUBS
+51,Information Technology,Software,Software & Services,Low Performer,ADBE,CRM,INTU,ADSK
+51,Information Technology,Software,Software & Services,Low Performer,SNOW,DDOG,MDB,PLTR
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,High Performer,ANET,CSCO,JNPR,EXTR
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,High Performer,MSI,AXON,NOK,ERIC
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,Middle Performer,CSCO,ANET,JNPR,HPE
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,Middle Performer,JNPR,ANET,CSCO,HPE
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,Low Performer,CIEN,LITE,COHR,INFN
+52,Information Technology,Communications Equipment,Technology Hardware & Equipment,Low Performer,LITE,COHR,CIEN,IIVI
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,High Performer,AAPL,DELL,HPQ,SSNLF
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,High Performer,DELL,HPE,HPQ,SMCI
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,Middle Performer,HPQ,DELL,XRX,LOGI
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,Middle Performer,NTAP,PSTG,WDC,STX
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,Low Performer,WDC,STX,MU,NTAP
+53,Information Technology,"Technology Hardware, Storage & Peripherals",Technology Hardware & Equipment,Low Performer,SMCI,DELL,HPE,ANET
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,High Performer,APH,TEL,GLW,LFUS
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,High Performer,KEYS,TRMB,FTV,TER
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,Middle Performer,TEL,APH,GLW,BWA
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,Middle Performer,GLW,APH,TEL,COHR
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,Low Performer,ZBRA,CGNX,TRMB,HON
+54,Information Technology,"Electronic Equipment, Instruments & Components",Technology Hardware & Equipment,Low Performer,JBL,FLEX,CLS,SANM
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,High Performer,NVDA,AMD,AVGO,MRVL
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,High Performer,AVGO,MRVL,QCOM,TXN
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,Middle Performer,AMD,NVDA,INTC,QCOM
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,Middle Performer,QCOM,AVGO,SWKS,QRVO
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,Low Performer,INTC,AMD,TXN,MU
+55,Information Technology,Semiconductors & Semiconductor Equipment,Semiconductors & Semiconductor Equipment,Low Performer,MCHP,TXN,ADI,NXPI
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,High Performer,T,VZ,TMUS,BCE
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,High Performer,VZ,T,TMUS,BCE
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,Middle Performer,BCE,TU,RCI,T
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,Middle Performer,TU,BCE,RCI,VZ
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,Low Performer,LUMN,FYBR,CNSL,CCOI
+56,Communication Services,Diversified Telecommunication Services,Telecommunication Services,Low Performer,FYBR,LUMN,SHEN,TDS
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,High Performer,TMUS,VZ,T,AMX
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,High Performer,AMX,TIMB,VIV,TEF
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,Middle Performer,VOD,TEF,ORAN,DTEGY
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,Middle Performer,TEF,VOD,AMX,ORAN
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,Low Performer,USM,TDS,SHEN,TMUS
+57,Communication Services,Wireless Telecommunication Services,Telecommunication Services,Low Performer,DISH,SATS,TMUS,CHTR
+58,Communication Services,Media,Media & Entertainment,High Performer,FOXA,NWSA,NXST,TGNA
+58,Communication Services,Media,Media & Entertainment,High Performer,OMC,IPG,WPP,PUBGY
+58,Communication Services,Media,Media & Entertainment,Middle Performer,IPG,OMC,WPP,PUBGY
+58,Communication Services,Media,Media & Entertainment,Middle Performer,NXST,TGNA,SBGI,GTN
+58,Communication Services,Media,Media & Entertainment,Low Performer,WBD,PARA,DIS,CMCSA
+58,Communication Services,Media,Media & Entertainment,Low Performer,PARA,WBD,FOXA,LGF.A
+59,Communication Services,Entertainment,Media & Entertainment,High Performer,NFLX,DIS,WBD,ROKU
+59,Communication Services,Entertainment,Media & Entertainment,High Performer,SPOT,WMG,SIRI,LYV
+59,Communication Services,Entertainment,Media & Entertainment,Middle Performer,DIS,NFLX,CMCSA,WBD
+59,Communication Services,Entertainment,Media & Entertainment,Middle Performer,LYV,MSGE,SPHR,EDR
+59,Communication Services,Entertainment,Media & Entertainment,Low Performer,RBLX,EA,TTWO,U
+59,Communication Services,Entertainment,Media & Entertainment,Low Performer,WMG,UMGNF,SPOT,SIRI
+60,Communication Services,Interactive Media & Services,Media & Entertainment,High Performer,META,GOOGL,SNAP,PINS
+60,Communication Services,Interactive Media & Services,Media & Entertainment,High Performer,GOOGL,META,BIDU,YELP
+60,Communication Services,Interactive Media & Services,Media & Entertainment,Middle Performer,PINS,SNAP,META,RDDT
+60,Communication Services,Interactive Media & Services,Media & Entertainment,Middle Performer,RDDT,PINS,SNAP,META
+60,Communication Services,Interactive Media & Services,Media & Entertainment,Low Performer,SNAP,PINS,META,RDDT
+60,Communication Services,Interactive Media & Services,Media & Entertainment,Low Performer,MTCH,BMBL,IAC,GRND
+61,Utilities,Electric Utilities,Utilities,High Performer,NEE,SO,DUK,D
+61,Utilities,Electric Utilities,Utilities,High Performer,SO,DUK,NEE,AEP
+61,Utilities,Electric Utilities,Utilities,Middle Performer,DUK,SO,AEP,EXC
+61,Utilities,Electric Utilities,Utilities,Middle Performer,AEP,DUK,ETR,FE
+61,Utilities,Electric Utilities,Utilities,Low Performer,PCG,EIX,SRE,PEG
+61,Utilities,Electric Utilities,Utilities,Low Performer,EIX,PCG,SRE,PPL
+62,Utilities,Gas Utilities,Utilities,High Performer,ATO,NI,OGS,SWX
+62,Utilities,Gas Utilities,Utilities,High Performer,NI,ATO,CNP,CMS
+62,Utilities,Gas Utilities,Utilities,Middle Performer,SR,OGS,SWX,NWN
+62,Utilities,Gas Utilities,Utilities,Middle Performer,OGS,ATO,SR,NWN
+62,Utilities,Gas Utilities,Utilities,Low Performer,SWX,OGS,SR,NWN
+62,Utilities,Gas Utilities,Utilities,Low Performer,NWN,SR,OGS,CPK
+63,Utilities,Multi-Utilities,Utilities,High Performer,SRE,PCG,EIX,D
+63,Utilities,Multi-Utilities,Utilities,High Performer,WEC,CMS,AEE,XEL
+63,Utilities,Multi-Utilities,Utilities,Middle Performer,D,SO,DUK,NEE
+63,Utilities,Multi-Utilities,Utilities,Middle Performer,ES,PEG,PPL,FE
+63,Utilities,Multi-Utilities,Utilities,Low Performer,CNP,NI,CMS,AEE
+63,Utilities,Multi-Utilities,Utilities,Low Performer,CMS,WEC,DTE,AEE
+64,Utilities,Water Utilities,Utilities,High Performer,AWK,WTRG,CWT,SJW
+64,Utilities,Water Utilities,Utilities,High Performer,WTRG,AWK,CWT,SJW
+64,Utilities,Water Utilities,Utilities,Middle Performer,CWT,SJW,AWK,WTRG
+64,Utilities,Water Utilities,Utilities,Middle Performer,MSEX,ARTNA,YORW,GWRS
+64,Utilities,Water Utilities,Utilities,Low Performer,SJW,CWT,WTRG,AWK
+64,Utilities,Water Utilities,Utilities,Low Performer,ARTNA,MSEX,YORW,GWRS
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,High Performer,CEG,VST,NRG,TLN
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,High Performer,VST,CEG,NRG,AES
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,Middle Performer,NRG,VST,CEG,AES
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,Middle Performer,AES,BEP,CWEN,NEE
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,Low Performer,BEP,CWEN,AES,ORA
+65,Utilities,Independent Power and Renewable Electricity Producers,Utilities,Low Performer,RUN,NOVA,SPWR,ENPH
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),High Performer,WPC,BNL,O,EPRT
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),High Performer,BNL,WPC,GNL,EPRT
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,EPRT,ADC,O,NNN
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,GNL,WPC,BNL,GOOD
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,AAT,ALX,JBGS,VNO
+66,Real Estate,Diversified REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,ALX,AAT,VNO,BXP
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),High Performer,PLD,REXR,EGP,FR
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),High Performer,REXR,TRNO,PLD,EGP
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,FR,EGP,STAG,PLD
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,EGP,FR,REXR,PLD
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,STAG,LXP,FR,PLYM
+67,Real Estate,Industrial REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,LXP,STAG,PLYM,INDL
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),High Performer,HST,RHP,PK,SHO
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),High Performer,RHP,HST,PEB,DRH
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,APLE,RLJ,CLDT,INN
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,SHO,PEB,DRH,HST
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,PEB,SHO,DRH,PK
+68,Real Estate,Hotel & Resort REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,PK,HST,RHP,PEB
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),High Performer,BXP,VNO,SLG,KRC
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),High Performer,VNO,BXP,SLG,ESRT
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,SLG,VNO,BXP,ESRT
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,KRC,HPP,DEI,BXP
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,ARE,BXP,PEAK,HIW
+69,Real Estate,Office REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,HIW,CUZ,PDM,BDN
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),High Performer,WELL,VTR,PEAK,OHI
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),High Performer,VTR,WELL,PEAK,SBRA
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,OHI,SBRA,CTRE,LTC
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,HR,DOC,WELL,VTR
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,MPW,OHI,SBRA,GMRE
+70,Real Estate,Health Care REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,DOC,HR,WELL,VTR
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),High Performer,AVB,EQR,ESS,UDR
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),High Performer,EQR,AVB,ESS,UDR
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,ESS,AVB,EQR,CPT
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,MAA,CPT,IRT,UDR
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,INVH,AMH,AVB,EQR
+71,Real Estate,Residential REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,CPT,MAA,UDR,ESS
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),High Performer,SPG,MAC,SKT,KIM
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),High Performer,O,NNN,ADC,EPRT
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,KIM,REG,FRT,BRX
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,REG,FRT,KIM,KRG
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,MAC,SPG,SKT,CBL
+72,Real Estate,Retail REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,KRG,BRX,SITC,ROIC
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),High Performer,EQIX,DLR,IRM,AMT
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),High Performer,DLR,EQIX,IRM,AMT
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,AMT,CCI,SBAC,EQIX
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),Middle Performer,PSA,EXR,CUBE,NSA
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,CCI,AMT,SBAC,UNIT
+73,Real Estate,Specialized REITs,Equity Real Estate Investment Trusts (REITs),Low Performer,IRM,EQIX,DLR,PSA
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,High Performer,CBRE,JLL,CWK,CIGI
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,High Performer,JLL,CBRE,CWK,NMRK
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,Middle Performer,CSGP,ZG,CBRE,RDFN
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,Middle Performer,CWK,JLL,CBRE,NMRK
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,Low Performer,OPEN,RDFN,ZG,COMP
+74,Real Estate,Real Estate Management & Development,Real Estate Management & Development,Low Performer,RDFN,ZG,OPEN,COMP

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI valuation benchmark</title>
+<meta name="claude:search" content="A dashboard that benchmarks public companies against their industry peers on profit growth and margins, as a base for judging returns on AI investment. Filter by sector, industry, size and fiscal year, select a company to read eight valuation methods, and drop an updated CSV or Excel file on the Update tab. Bubble chart, ranked industry chart and sortable tables in a blue and slate palette.">
+<style>
+/* Plan: Clarity Group palette. Light = white surfaces on cool grey, slate ink. Dark = midnight #1A1D23 with glass panels.
+   One filter row scopes every chart and table. Blue = above peer expectation, red = below. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#F7F9FB; --ink:#1A1D23; --ink-2:#3E4A59; --muted:#647282;
+  --line:#DFE5EB; --line-strong:#A3B2BF; --btn:#3E4A59; --btn-ink:#FFFFFF; --focus:#007CFF;
+  --pos:#257de0; --neg:#ec4647; --s2:#f47230; --grid:#E7ECF0; --axis:#B9C4CE; --ring:#FFFFFF;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --wash:rgba(62,74,89,.07); --off:#2A313B; --off-ink:#9AA8B5;
+  --font-display:"Aptos Display","Aptos","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-body:"Avenir Next LT Pro","Avenir Next","Aptos","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#12151A; --surface:#1A1D23; --surface-2:#20242C; --ink:#F1F4F7; --ink-2:#C6D0DA; --muted:#93A1AF;
+  --line:#2D343E; --line-strong:#4C5867; --btn:#A3B2BF; --btn-ink:#1A1D23; --focus:#5AA9FF;
+  --pos:#338ced; --neg:#eb6263; --s2:#e76624; --grid:#272D36; --axis:#465160; --ring:#1A1D23; --wash:rgba(163,178,191,.10); --off:#0B0D10; --off-ink:#6F7C89;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#12151A; --surface:#1A1D23; --surface-2:#20242C; --ink:#F1F4F7; --ink-2:#C6D0DA; --muted:#93A1AF;
+  --line:#2D343E; --line-strong:#4C5867; --btn:#A3B2BF; --btn-ink:#1A1D23; --focus:#5AA9FF;
+  --pos:#338ced; --neg:#eb6263; --s2:#e76624; --grid:#272D36; --axis:#465160; --ring:#1A1D23; --wash:rgba(163,178,191,.10); --off:#0B0D10; --off-ink:#6F7C89;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;color:var(--ink)}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top::before{content:"";display:block;height:3px;background:linear-gradient(90deg,#00C7C7,#007CFF 55%,#1A1D23)}
+.top-in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;padding:18px 0 14px}
+.top h1{font-size:26px;letter-spacing:-.01em}
+.top p{margin:4px 0 0;max-width:68ch;color:var(--ink-2)}
+.vintage{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
+.chip b{font-weight:600;color:var(--ink)}
+.chip.warn::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--warn)}
+.chip.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-bottom:-1px}
+.tabs a{padding:9px 14px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600;font-size:14px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink-2)}
+.banner{background:var(--ink-2);color:#fff;font-size:14px}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.banner button{background:#fff;color:#1A1D23;border:0;border-radius:6px;padding:4px 12px;font-weight:600;cursor:pointer}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div>
+        <h1>AI valuation benchmark</h1>
+        <p>Did a company earn more than its peers' growth and margins predicted? That gap is the base for judging what AI spending returned.</p>
+      </div>
+      <div class="vintage" id="vintage" aria-live="polite"></div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#benchmark" data-tab="benchmark">Benchmark</a>
+      <a href="#company" data-tab="company">One company</a>
+      <a href="#industries" data-tab="industries">Industries</a>
+      <a href="#methods" data-tab="methods">Eight methods</a>
+      <a href="#data-gaps" data-tab="data-gaps">Data gaps</a>
+      <a href="#update" data-tab="update">Update</a>
+    </nav>
+  </div>
+</header>
+<div class="banner" id="banner" hidden><div class="wrap"><span id="banner-text"></span><button type="button" id="banner-restore">Restore published data</button></div></div>
+
+<style>
+.filters{background:var(--surface);border-bottom:1px solid var(--line)}
+.filters form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;padding:12px 0}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.fld select,.fld input[type=search]{height:34px;padding:0 8px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);font-size:14px;max-width:210px}
+.fld input[type=search]{width:170px}
+.check{display:flex;align-items:center;gap:6px;height:34px;font-size:14px;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:7px;overflow-x:auto;overflow-y:hidden;height:34px;max-width:100%}
+.seg button{flex:none;white-space:nowrap;border:0;background:var(--surface);padding:0 12px;font-size:14px;cursor:pointer;color:var(--ink-2);border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);font-weight:600}
+.seg button:disabled{background:var(--off);color:var(--off-ink);cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink-2);text-decoration:underline;cursor:pointer;font-size:14px}
+.btn{background:var(--btn);color:var(--btn-ink);border:0;border-radius:7px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line-strong)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<div class="filters" id="filters">
+  <div class="wrap">
+    <form id="filter-form" onsubmit="return false">
+      <div class="fld"><span id="lbl-basis">Profit measure</span>
+        <div class="seg" role="group" aria-labelledby="lbl-basis" id="f-basis">
+          <button type="button" data-v="operating">Operating</button><button type="button" data-v="gross">Gross</button>
+        </div></div>
+      <label class="fld">Period<select id="f-period"></select></label>
+      <label class="fld">Sector<select id="f-sector"></select></label>
+      <label class="fld">Industry<select id="f-industry"></select></label>
+      <label class="fld">Roster tier<select id="f-tier"><option value="">All tiers</option><option>High Performer</option><option>Middle Performer</option><option>Low Performer</option></select></label>
+      <label class="fld">Company size (revenue)<select id="f-size"><option value="">All sizes</option><option value="s">Under $2B</option><option value="m">$2B to $10B</option><option value="l">$10B to $50B</option><option value="x">Over $50B</option></select></label>
+      <label class="fld">Compared against<select id="f-baseline"><option value="">Either baseline</option><option value="PEER_SET">Pure-play peers</option><option value="INDUSTRY_BASELINE">Industry median</option></select></label>
+      <label class="fld">Find a company<input type="search" id="f-q" placeholder="Ticker or name" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="f-flagged"> Hide flagged years</label>
+      <button type="button" class="linkbtn" id="f-reset">Reset</button>
+    </form>
+  </div>
+</div>
+
+<style>
+main{padding:22px 0 56px}
+section.tab>h2{font-size:20px;margin-bottom:4px}
+.lede{max-width:72ch;color:var(--ink-2);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid-hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:980px){.grid-hero{grid-template-columns:minmax(0,1fr)}}
+.chart-head .fld{max-width:100%}
+.chart-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink-2)}
+.stats b{font-size:20px;color:var(--ink);font-family:var(--font-display);margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 2px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chart{position:relative;min-height:120px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font-body);fill:var(--muted);font-size:12px}
+.chart .lane-label{fill:var(--ink-2);font-size:12.5px}
+.chart .pt-label{fill:var(--ink);font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.tip{position:absolute;pointer-events:none;z-index:5;background:var(--ink);color:var(--surface);padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.4;max-width:270px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.tip b{font-size:14px;display:block}
+.tip .k{opacity:.72}
+.empty{padding:26px 16px;border:1px dashed var(--line-strong);border-radius:10px;color:var(--ink-2);background:var(--surface-2);max-width:72ch}
+.empty h3{font-size:16px;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:80ch}
+.side h3{font-size:17px}
+.side .sub{color:var(--muted);font-size:13px;margin:2px 0 10px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;margin:10px 0}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.flag{display:flex;gap:8px;font-size:13px;color:var(--ink-2);margin:6px 0}
+.flag::before{content:"!";flex:none;width:16px;height:16px;border-radius:3px;background:var(--warn);color:#1A1D23;font-weight:700;font-size:11px;display:grid;place-items:center;margin-top:2px}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.how{font-size:14px;color:var(--ink-2)} .how p{margin:0 0 8px}
+</style>
+<main class="wrap">
+
+<section class="tab" id="tab-benchmark">
+  <h2>Who beat their peers, and by how much</h2>
+  <p class="lede">AI spending earns its keep when a company grows faster, or keeps more of each sales dollar, than the companies it competes with. Each bubble is one company. Right of zero, it earned more profit than its peers' results predicted. Left of zero, less. The chart shows the gap. It does not say AI caused it.</p>
+  <div class="grid-hero">
+    <div class="card">
+      <div class="chart-head">
+        <div class="stats" id="hero-stats"></div>
+        <div class="fld"><span id="lbl-y">Vertical axis</span>
+          <div class="seg" role="group" aria-labelledby="lbl-y" id="yview">
+            <button type="button" data-v="lanes">By group</button>
+            <button type="button" data-v="spend">AI spend ÷ revenue</button>
+            <button type="button" data-v="score">AI evidence score</button>
+          </div></div>
+      </div>
+      <div class="legend" id="hero-legend"></div>
+      <div class="chart" id="hero"></div>
+      <p class="note" id="hero-note"></p>
+    </div>
+    <aside class="card side" id="side" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.co-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.co-head h2{font-size:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-bottom:16px}
+.card>h3{font-size:16px;margin-bottom:2px}
+.card>.sub{color:var(--muted);font-size:13px;margin:0 0 10px;max-width:70ch}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:12.5px;white-space:nowrap;background:var(--surface)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nw{white-space:nowrap}
+td.blank{color:var(--muted)}
+tbody tr:hover{background:var(--wash)}
+.pips{letter-spacing:1px;font-size:11px;color:var(--ink-2);white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;border:1px solid var(--line-strong);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.conf{display:flex;flex-wrap:wrap;gap:8px}
+.conf div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--muted);background:var(--surface-2)}
+.conf b{display:block;color:var(--ink);font-size:13.5px}
+.picker{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.picker input{height:36px;padding:0 10px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);width:260px;max-width:100%}
+</style>
+<section class="tab" id="tab-company" hidden>
+  <div class="co-head">
+    <div id="co-title"></div>
+    <div class="picker">
+      <label class="fld">Company<input id="co-pick" list="co-list" placeholder="Type a ticker or name" autocomplete="off"></label>
+      <datalist id="co-list"></datalist>
+    </div>
+  </div>
+  <div id="co-body"></div>
+</section>
+
+<section class="tab" id="tab-industries" hidden>
+  <h2>How industries compare</h2>
+  <p class="lede">One company can beat weak peers and still sit in a struggling industry. Each row is one industry: the dot is its typical company, the bar spans the middle half. A wide bar means winners and losers are far apart. Select a row to see its companies.</p>
+  <div class="card">
+    <div class="legend" id="ind-legend"></div>
+    <div class="chart" id="ind-chart"></div>
+    <details style="margin-top:12px"><summary>Table view</summary><div class="tbl-wrap" id="ind-table"></div></details>
+  </div>
+</section>
+
+<style>
+.avail{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-bottom:14px}
+.avail>div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface);font-size:12.5px;color:var(--muted)}
+.avail b{display:block;font-size:13.5px;color:var(--ink)}
+.avail .bar{height:4px;border-radius:2px;background:var(--grid);margin-top:6px;overflow:hidden}
+.avail .bar i{display:block;height:100%;background:var(--ink-2)}
+.scroll{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.scroll thead th{position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
+.scroll thead th[aria-sort]::after{content:" ▾"} .scroll thead th[aria-sort="ascending"]::after{content:" ▴"}
+td.co b{display:block} td.co span{color:var(--muted);font-size:12.5px}
+tr.pick{cursor:pointer}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+</style>
+<section class="tab" id="tab-methods" hidden>
+  <h2>Eight ways to value the same facts</h2>
+  <p class="lede">No single formula settles what AI returned. Each method asks a different question of the same filings, so a company that leads on one can trail on another. A dash means the method cannot be calculated yet. Hover over it to see what is missing.</p>
+  <div class="avail" id="avail"></div>
+  <div class="toolbar">
+    <div class="fld"><span id="lbl-mode">Show each method as</span>
+      <div class="seg" role="group" aria-labelledby="lbl-mode" id="mode">
+        <button type="button" data-v="rev">Share of revenue</button><button type="button" data-v="usd">Amount</button><button type="button" data-v="ret">Return on AI spend</button>
+      </div></div>
+    <span class="muted" id="methods-count"></span>
+  </div>
+  <div class="scroll tbl-wrap" id="methods-table"></div>
+</section>
+
+<style>
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-bottom:16px}
+.stage{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.stage b{display:block;font-size:14.5px}
+.stage span{font-size:13px;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-bottom:4px;color:var(--ink-2)}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good)}
+.st.todo::before{border-radius:2px;background:var(--warn)}
+.st.plan::before{border-radius:2px;background:var(--line-strong)}
+</style>
+<section class="tab" id="tab-data-gaps" hidden>
+  <h2>What the data holds, and what it lacks</h2>
+  <p class="lede">A blank on this site is a decision, not an error. The pipeline leaves a result empty when a filing does not support it, and records the reason. Read this page before you quote a number.</p>
+  <div class="stages" id="stages"></div>
+  <div class="cols">
+    <div class="card"><h3>Why a peer comparison is blank</h3><p class="sub">Company-years with no result, by reason.</p><div class="tbl-wrap" id="gap-reasons"></div></div>
+    <div class="card"><h3>Coverage by sector</h3><p class="sub">Target rows with a result for the profit measure selected above.</p><div class="tbl-wrap" id="gap-sectors"></div></div>
+  </div>
+  <div class="card"><h3>Tickers that need attention</h3><p class="sub">Roster tickers that are not current SEC annual filers. A peer in this list drops out of its peer set.</p><div class="scroll tbl-wrap" id="gap-problems" style="max-height:420px"></div></div>
+</section>
+
+<style>
+.drop{border:2px dashed var(--line-strong);border-radius:14px;background:var(--surface-2);padding:34px 20px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{background:var(--wash);border-color:var(--focus)}
+.drop h3{font-size:18px;margin-bottom:4px}
+.drop p{margin:0;color:var(--ink-2)}
+.drop .btn{margin-top:12px}
+.report{margin-top:14px}
+.report h3{font-size:16px;margin-bottom:6px}
+.report ul{margin:6px 0;padding-left:20px;color:var(--ink-2)}
+.err{border-left:4px solid var(--crit);padding:8px 12px;background:var(--surface-2);border-radius:0 8px 8px 0}
+.okmsg{border-left:4px solid var(--good);padding:8px 12px;background:var(--surface-2);border-radius:0 8px 8px 0}
+.planned{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.planned .stage .btn{margin-top:8px}
+textarea.copy{width:100%;height:160px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);padding:8px}
+.list-tight{font-size:13px;color:var(--ink-2);word-break:break-word}
+</style>
+<section class="tab" id="tab-update" hidden>
+  <h2>Update the data</h2>
+  <p class="lede">The numbers on this site age as companies file new annual reports. Today you update them by dropping in a new file. A one-click refresh from the SEC comes in a later version.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Drop in an updated file</h3>
+      <p class="sub">The file stays in your browser. Nothing is sent anywhere, and reloading the page brings back the published data.</p>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-help">
+        <h3>Drag a .csv or .xlsx file here</h3>
+        <p id="drop-help">A new <b>ai_valuation_data.csv</b> updates every chart and table. A new roster, such as <b>gics_pure_play_peers.xlsx</b>, is checked against the current list.</p>
+        <button type="button" class="btn" id="drop-browse">Choose a file</button>
+        <input type="file" id="drop-input" accept=".csv,.xlsx,.xls,text/csv" hidden>
+      </div>
+      <div class="report" id="drop-report" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h3>What this site holds now</h3>
+      <p class="sub">The data set every tab reads.</p>
+      <dl class="kv" id="now"></dl>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Coming in a later version</h3>
+    <p class="sub">These controls are placeholders. They show where the update features will live. They do nothing yet.</p>
+    <div class="planned">
+      <div class="stage"><span class="st plan">Planned</span><b>Refresh from the SEC</b><span>Pull the latest annual reports for every company and rebuild the benchmark.</span><br><button class="btn" type="button" disabled>Refresh all companies</button></div>
+      <div class="stage"><span class="st plan">Planned</span><b>Add a company</b><span>Enter a ticker and its peers. The site pulls its filings and adds it to the charts.</span><br><button class="btn" type="button" disabled>Add a ticker</button></div>
+      <div class="stage"><span class="st plan">Planned</span><b>Enter a reviewed AI amount</b><span>Record AI spending or an AI benefit that a person checked against the filing.</span><br><button class="btn" type="button" disabled>Add an amount</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
