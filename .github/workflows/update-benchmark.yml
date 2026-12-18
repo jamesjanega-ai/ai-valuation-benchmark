@@ -1,0 +1,141 @@
+# Update the AI valuation benchmark and publish it to GitHub Pages.
+# Start it by hand: Actions tab > "Update AI valuation benchmark" > Run workflow.
+name: Update AI valuation benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Which 10-K filings to read"
+        type: choice
+        default: "Pilot - ten companies"
+        options:
+          - "Pilot - ten companies"
+          - "Full roster"
+          - "Rebuild only - read no filings"
+      refresh_facts:
+        description: "Pull the financial data again from the SEC"
+        type: boolean
+        default: false
+  # To run on a schedule, remove the two "#" marks below. This example runs at 09:00 UTC on the 15th of each month.
+  # schedule:
+  #   - cron: "0 9 15 * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      APPROVED_ROWS_URL: ${{ secrets.APPROVED_ROWS_URL }}
+      SCOPE: "${{ inputs.scope || 'Rebuild only - read no filings' }}"
+      REFRESH_FACTS: "${{ inputs.refresh_facts || false }}"
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Restore the stored SEC data
+        uses: actions/cache@v5
+        with:
+          path: |
+            cache/co
+            cache/text
+            cache/text_raw
+          key: sec-data-${{ github.run_id }}
+          restore-keys: |
+            sec-data-
+
+      - name: Restore the 10-K scan results from the published site, if GitHub cleared its store
+        run: |
+          if [ -z "$(ls -A cache/text 2>/dev/null)" ]; then
+            SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+            if curl -fsSL "$SITE/scan_cache.zip" -o /tmp/scan_cache.zip; then
+              mkdir -p cache/text
+              unzip -q -o -j /tmp/scan_cache.zip '*.json' -d cache/text
+              echo "Restored $(ls cache/text | wc -l) scan results from the site."
+            else
+              echo "No stored scan results on the site."
+            fi
+          fi
+
+      - name: Check the SEC contact
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Add the repository secret SEC_USER_AGENT (your organisation and e-mail address)."
+            exit 1
+          fi
+
+      - name: Read the approved AI amounts from the review sheet
+        run: python ai_valuation_pipeline.py approved
+
+      - name: Pull financial data
+        run: |
+          if [ "$REFRESH_FACTS" = "true" ]; then
+            python ai_valuation_pipeline.py facts --refresh
+          else
+            python ai_valuation_pipeline.py facts
+          fi
+
+      - name: Read the 10-K filings
+        run: |
+          case "$SCOPE" in
+            Pilot*) python ai_valuation_pipeline.py text --tickers MSFT,CAT,JPM,XOM,WMT,PFE,NEE,PLD,T,NVO ;;
+            Full*)  python ai_valuation_pipeline.py text ;;
+            *)      echo "No filings read in this run." ;;
+          esac
+
+      - name: Calculate, check and build the site
+        run: |
+          python ai_valuation_pipeline.py roster
+          python ai_valuation_pipeline.py build
+          python verify_csv.py ai_valuation_data.csv | tee verify.log
+          tail -n 1 verify.log | grep -q "ERRORS: none"
+          python ai_valuation_pipeline.py site
+          python ai_valuation_pipeline.py publish
+
+      - name: Write the run summary
+        if: always()
+        run: |
+          {
+            echo "## AI valuation benchmark run"
+            echo "Scope: $SCOPE"
+            echo ""
+            if [ -f public/last_run.json ]; then echo '```'; cat public/last_run.json; echo '```'; fi
+            for f in text_run_*.log; do
+              [ -f "$f" ] || continue
+              echo "### 10-K reading log: last lines"
+              echo '```'; tail -n 5 "$f"; echo '```'
+              echo "Filings with an error: $(grep -c ' ERROR ' "$f" || true)"
+            done
+            if [ -f verify.log ]; then echo "### Check"; echo '```'; tail -n 1 verify.log; echo '```'; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the site to GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5
